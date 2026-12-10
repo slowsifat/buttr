@@ -395,3 +395,19 @@ loadEvents().catch(error => {
         container.textContent = "Unable to load tournaments.";
     }
 });
+// 14. Mobile Navigation
+
+const menuToggle = document.getElementById("menu-toggle");
+const navMenu = document.getElementById("nav-menu");
+
+if (menuToggle && navMenu) {
+
+    menuToggle.addEventListener("click", () => {
+
+        const isOpen = navMenu.classList.toggle("open");
+
+        menuToggle.textContent = isOpen ? "✕" : "☰";
+
+        menuToggle.setAttribute("aria-expanded", isOpen);
+    });
+}
