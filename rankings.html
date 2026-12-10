@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BUTTR | Rankings</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <header>
+        <h1><a href="index.html">BUTTR</a></h1>
+
+        <nav>
+            <a href="index.html" >Home</a>
+            <a href="rankings.html" class="active">Rankings</a>
+            <a href="events.html">Events</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Page Heading -->
+
+        <section id="ranking-header">
+            <p>BRAC University TT</p>
+            <h1>Player Rankings</h1>
+            <p>Compete with the best. Become the best.</p>
+        </section>
+
+
+        <!-- Top Three Players -->
+
+        <section id="podium">
+
+            <h2>Top Ranked Players</h2>
+
+            <div class="player-card">
+                <h3>Rank 2</h3>
+                <h2>--</h2>
+                <p>-- Rating Points</p>
+            </div>
+
+            <div class="player-card">
+                <h3>Rank 1</h3>
+                <h2>--</h2>
+                <p>-- Rating Points</p>
+            </div>
+
+            <div class="player-card">
+                <h3>Rank 3</h3>
+                <h2>--</h2>
+                <p>-- Rating Points</p>
+            </div>
+
+        </section>
+
+
+        <!-- Search and Filters -->
+
+        <section id="filters">
+
+            <input type="search"
+                   id="player-search"
+                   placeholder="Search players..."
+                   aria-label="Search players">
+
+            <label for="gender">Gender:</label>
+
+            <select id="gender">
+                <option value="all">All Genders</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+            </select>
+
+            <label for="category">Category:</label>
+
+            <select id="category">
+                <option value="all">All Categories</option>
+                <option value="A">Category A</option>
+                <option value="B">Category B</option>
+                <option value="C">Category C</option>
+            </select>
+
+            <label for="sort">Sort By:</label>
+
+            <select id="sort">
+                <option value="rating">Rating</option>
+                <option value="wins">Wins</option>
+                <option value="winrate">Win Rate</option>
+                <option value="played">Matches Played</option>
+            </select>
+
+        </section>
+
+
+        <!-- Leaderboard -->
+
+        <section id="leaderboard">
+
+            <h2>Leaderboard</h2>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Player</th>
+                        <th>Gender</th>
+                        <th>Category</th>
+                        <th>Played</th>
+                        <th>Wins</th>
+                        <th>Losses</th>
+                        <th>Win Rate</th>
+                        <th>Rating</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td colspan="9">Loading players...</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </section>
+
+
+        <!-- Ranking Information -->
+
+        <section id="ranking-info">
+
+            <h2>How Rankings Work</h2>
+
+            <p>
+                Players are ranked according to their rating points.
+                Ratings and match statistics are updated manually
+                based on verified match results.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer>
+        <p>&copy; 2026 BUTTR.</p>
+    </footer>
+
+
+    <!-- JavaScript -->
+
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+    <script src="script.js"></script>
+
+</body>
+
+</html>
