@@ -8,6 +8,9 @@ const eventsURL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQP5mkhZFf9cx
 let players = [];
 let events = [];
 
+let playersLoaded = false;
+let eventsLoaded = false;
+
 
 // 2. Fetch Spreadsheet Data
 
@@ -38,7 +41,9 @@ async function loadCSV(url) {
 // 3. Calculate Win Percentage
 
 function winRate(wins, played) {
+
     return played === 0 ? 0 : (wins / played) * 100;
+
 }
 
 
@@ -49,14 +54,26 @@ async function loadPlayers() {
     const data = await loadCSV(playersURL);
 
     players = data.map(row => ({
+
         name: String(row.name || "").trim(),
-        gender: String(row.gender || "").trim().toLowerCase(),
-        category: String(row.category || "").trim().toUpperCase(),
-        rating: Number(row.rating),
-        played: Number(row.played),
-        wins: Number(row.wins)
+
+        gender: String(row.gender || "")
+            .trim().toLowerCase(),
+
+        category: String(row.category || "")
+            .trim().toUpperCase(),
+
+        rating: String(row.rating ?? "").trim() === ""
+            ? NaN : Number(row.rating),
+
+        played: String(row.played ?? "").trim() === ""
+            ? NaN : Number(row.played),
+
+        wins: String(row.wins ?? "").trim() === ""
+            ? NaN : Number(row.wins)
 
     })).filter(player =>
+
         player.name &&
         Number.isFinite(player.rating) &&
         Number.isInteger(player.played) &&
@@ -64,12 +81,16 @@ async function loadPlayers() {
         player.played >= 0 &&
         player.wins >= 0 &&
         player.wins <= player.played
+
     );
+
+    playersLoaded = true;
 
     updateRanks();
     displayPodium();
     filterPlayers();
     updateHome();
+
 }
 
 
@@ -80,7 +101,9 @@ function updateRanks() {
     players.sort((a, b) => b.rating - a.rating);
 
     for (let i = 0; i < players.length; i++) {
+
         players[i].rank = i + 1;
+
     }
 }
 
@@ -99,26 +122,33 @@ function displayPlayers(list) {
 
         const row = table.insertRow();
 
-        const gender = player.gender.charAt(0).toUpperCase()
-                     + player.gender.slice(1);
+        const genderName =
+            player.gender.charAt(0).toUpperCase()
+            + player.gender.slice(1);
 
         row.insertCell().textContent = player.rank;
         row.insertCell().textContent = player.name;
-        row.insertCell().textContent = gender;
+        row.insertCell().textContent = genderName;
         row.insertCell().textContent = player.category;
         row.insertCell().textContent = player.played;
         row.insertCell().textContent = player.wins;
-        row.insertCell().textContent = player.played - player.wins;
 
         row.insertCell().textContent =
-            winRate(player.wins, player.played).toFixed(1) + "%";
+            player.played - player.wins;
+
+        row.insertCell().textContent =
+            winRate(player.wins, player.played)
+                .toFixed(1) + "%";
 
         row.insertCell().textContent = player.rating;
+
     }
 
     if (list.length === 0) {
+
         table.innerHTML =
             '<tr><td colspan="9">No players found.</td></tr>';
+
     }
 }
 
@@ -129,6 +159,7 @@ const search = document.getElementById("player-search");
 const gender = document.getElementById("gender");
 const category = document.getElementById("category");
 const sort = document.getElementById("sort");
+
 
 function filterPlayers() {
 
@@ -150,7 +181,9 @@ function filterPlayers() {
             player.category === category.value;
 
         return nameMatch && genderMatch && categoryMatch;
+
     });
+
 
     if (sort.value === "rating") {
 
@@ -167,13 +200,18 @@ function filterPlayers() {
     } else if (sort.value === "winrate") {
 
         result.sort((a, b) =>
+
             winRate(b.wins, b.played) -
             winRate(a.wins, a.played)
+
         );
+
     }
 
     displayPlayers(result);
+
 }
+
 
 search?.addEventListener("input", filterPlayers);
 gender?.addEventListener("change", filterPlayers);
@@ -185,30 +223,28 @@ sort?.addEventListener("change", filterPlayers);
 
 function displayPodium() {
 
-    const cards = document.querySelectorAll("#podium .player-card");
+    for (let rank = 1; rank <= 3; rank++) {
 
-    const topPlayers = [
-        players[1],
-        players[0],
-        players[2]
-    ];
+        const card =
+            document.querySelector("#podium .rank-" + rank);
 
-    for (let i = 0; i < cards.length; i++) {
+        if (!card) continue;
 
-        const player = topPlayers[i];
+        const player = players[rank - 1];
 
-        cards[i].hidden = !player;
+        card.hidden = !player;
 
         if (!player) continue;
 
-        cards[i].querySelector("h3").textContent =
+        card.querySelector("h3").textContent =
             "Rank " + player.rank;
 
-        cards[i].querySelector("h2").textContent =
+        card.querySelector("h2").textContent =
             player.name;
 
-        cards[i].querySelector("p").textContent =
+        card.querySelector("p").textContent =
             player.rating + " Rating Points";
+
     }
 }
 
@@ -220,24 +256,34 @@ async function loadEvents() {
     const data = await loadCSV(eventsURL);
 
     const today = new Date();
+
     today.setHours(0, 0, 0, 0);
 
     events = data.map(row => ({
+
         name: String(row.name || "").trim(),
+
         date: String(row.date || "").trim(),
+
         venue: String(row.venue || "").trim(),
+
         link: String(row["registration link"] || "").trim()
 
     })).filter(event =>
+
         event.name &&
         /^\d{4}-\d{2}-\d{2}$/.test(event.date) &&
         new Date(event.date + "T00:00:00") >= today
+
     );
 
     events.sort((a, b) => a.date.localeCompare(b.date));
 
+    eventsLoaded = true;
+
     displayEvents();
     updateHome();
+
 }
 
 
@@ -246,25 +292,36 @@ async function loadEvents() {
 function createEventCard(event) {
 
     const card = document.createElement("article");
+
     card.className = "event-card";
 
+
     const name = document.createElement("h2");
+
     name.textContent = event.name;
+
 
     const date = document.createElement("p");
 
     date.textContent = "Date: " +
+
         new Date(event.date + "T00:00:00")
-        .toLocaleDateString("en-GB", {
-            day: "numeric",
-            month: "long",
-            year: "numeric"
-        });
+            .toLocaleDateString("en-GB", {
+
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+
+            });
+
 
     const venue = document.createElement("p");
+
     venue.textContent = "Venue: " + event.venue;
 
+
     card.append(name, date, venue);
+
 
     if (/^https?:\/\//i.test(event.link)) {
 
@@ -272,7 +329,6 @@ function createEventCard(event) {
 
         link.href = event.link;
         link.textContent = "Register Now";
-        link.className = "register-btn";
         link.target = "_blank";
         link.rel = "noopener noreferrer";
 
@@ -281,12 +337,16 @@ function createEventCard(event) {
     } else {
 
         const message = document.createElement("p");
-        message.textContent = "Registration not available yet.";
+
+        message.textContent =
+            "Registration not available yet.";
 
         card.appendChild(message);
+
     }
 
     return card;
+
 }
 
 
@@ -294,22 +354,27 @@ function createEventCard(event) {
 
 function displayEvents() {
 
-    const container = document.getElementById("upcoming-events");
+    const container =
+        document.getElementById("upcoming-events");
 
     if (!container) return;
 
     container.innerHTML = "";
 
     for (let event of events) {
+
         container.appendChild(createEventCard(event));
+
     }
 
     if (events.length === 0) {
 
         const message = document.createElement("p");
+
         message.textContent = "No upcoming tournaments.";
 
         container.appendChild(message);
+
     }
 }
 
@@ -318,87 +383,119 @@ function displayEvents() {
 
 function updateHome() {
 
-    const totalPlayers = document.getElementById("total-players");
-    const totalEvents = document.getElementById("total-events");
-    const topRating = document.getElementById("top-rating");
-    const topPlayer = document.getElementById("top-player");
+    const totalPlayers =
+        document.getElementById("total-players");
 
-    if (totalPlayers) {
-        totalPlayers.textContent = players.length;
-    }
+    const totalEvents =
+        document.getElementById("total-events");
 
-    if (totalEvents) {
-        totalEvents.textContent = events.length;
-    }
+    const topRating =
+        document.getElementById("top-rating");
 
-    if (topRating) {
-        topRating.textContent = players[0]?.rating ?? "--";
-    }
+    const topPlayer =
+        document.getElementById("top-player");
 
-    if (topPlayer) {
-        topPlayer.textContent = players[0]?.name ?? "--";
-    }
 
-    const homeTable =
-        document.querySelector("#home-leaderboard tbody");
+    if (playersLoaded) {
 
-    if (homeTable) {
+        if (totalPlayers) {
 
-        homeTable.innerHTML = "";
+            totalPlayers.textContent = players.length;
 
-        for (let player of players.slice(0, 3)) {
+        }
 
-            const row = homeTable.insertRow();
+        if (topRating) {
 
-            row.insertCell().textContent = player.rank;
-            row.insertCell().textContent = player.name;
-            row.insertCell().textContent = player.rating;
+            topRating.textContent =
+                players[0]?.rating ?? "--";
+
+        }
+
+        if (topPlayer) {
+
+            topPlayer.textContent =
+                players[0]?.name ?? "--";
+
+        }
+
+
+        const homeTable =
+            document.querySelector("#home-leaderboard tbody");
+
+        if (homeTable) {
+
+            homeTable.innerHTML = "";
+
+            for (let player of players.slice(0, 3)) {
+
+                const row = homeTable.insertRow();
+
+                row.insertCell().textContent = player.rank;
+                row.insertCell().textContent = player.name;
+                row.insertCell().textContent = player.rating;
+
+            }
+
+            if (players.length === 0) {
+
+                homeTable.innerHTML =
+                    '<tr><td colspan="3">No players found.</td></tr>';
+
+            }
         }
     }
 
-    const homeEvents = document.getElementById("home-events");
 
-    if (homeEvents) {
+    if (eventsLoaded) {
 
-        homeEvents.innerHTML = "";
+        if (totalEvents) {
 
-        if (events.length > 0) {
-            homeEvents.appendChild(createEventCard(events[0]));
-        } else {
-            homeEvents.textContent = "No upcoming tournaments.";
+            totalEvents.textContent = events.length;
+
+        }
+
+        const homeEvents =
+            document.getElementById("home-events");
+
+        if (homeEvents) {
+
+            homeEvents.innerHTML = "";
+
+            if (events.length > 0) {
+
+                homeEvents.appendChild(
+                    createEventCard(events[0])
+                );
+
+            } else {
+
+                homeEvents.textContent =
+                    "No upcoming tournaments.";
+
+            }
         }
     }
 }
 
 
-// 13. Start Website
-
-loadPlayers().catch(error => {
-
-    console.error("Player loading error:", error);
-
-    const table = document.querySelector("#leaderboard tbody");
-
-    if (table) {
-        table.innerHTML =
-            '<tr><td colspan="9">Unable to load players.</td></tr>';
-    }
-});
-
-loadEvents().catch(error => {
-
-    console.error("Event loading error:", error);
-
-    const container = document.getElementById("upcoming-events");
-
-    if (container) {
-        container.textContent = "Unable to load tournaments.";
-    }
-});
-// 14. Mobile Navigation
+// 13. Mobile Navigation
 
 const menuToggle = document.getElementById("menu-toggle");
 const navMenu = document.getElementById("nav-menu");
+
+
+function closeMenu() {
+
+    if (!menuToggle || !navMenu) return;
+
+    navMenu.classList.remove("open");
+
+    menuToggle.textContent = "☰";
+
+    menuToggle.setAttribute("aria-expanded", "false");
+
+}
+
 
 if (menuToggle && navMenu) {
 
@@ -409,5 +506,110 @@ if (menuToggle && navMenu) {
         menuToggle.textContent = isOpen ? "✕" : "☰";
 
         menuToggle.setAttribute("aria-expanded", isOpen);
+
     });
+
+
+    // Close when a navigation link is clicked
+
+    navMenu.querySelectorAll("a").forEach(link => {
+
+        link.addEventListener("click", closeMenu);
+
+    });
+
+
+    // Close when clicking outside the menu
+
+    document.addEventListener("click", event => {
+
+        if (!navMenu.contains(event.target) &&
+            !menuToggle.contains(event.target)) {
+
+            closeMenu();
+
+        }
+    });
+
+
+    // Close when Escape is pressed
+
+    document.addEventListener("keydown", event => {
+
+        if (event.key === "Escape" &&
+            navMenu.classList.contains("open")) {
+
+            closeMenu();
+
+            menuToggle.focus();
+
+        }
+    });
+
+
+    // Reset menu when switching to desktop
+
+    window.addEventListener("resize", () => {
+
+        if (window.innerWidth > 768) {
+
+            closeMenu();
+
+        }
+    });
+
 }
+
+
+// 14. Start Website
+
+loadPlayers().catch(error => {
+
+    console.error("Player loading error:", error);
+
+    const table =
+        document.querySelector("#leaderboard tbody");
+
+    const homeTable =
+        document.querySelector("#home-leaderboard tbody");
+
+    if (table) {
+
+        table.innerHTML =
+            '<tr><td colspan="9">Unable to load players.</td></tr>';
+
+    }
+
+    if (homeTable) {
+
+        homeTable.innerHTML =
+            '<tr><td colspan="3">Unable to load players.</td></tr>';
+
+    }
+});
+
+
+loadEvents().catch(error => {
+
+    console.error("Event loading error:", error);
+
+    const container =
+        document.getElementById("upcoming-events");
+
+    const homeEvents =
+        document.getElementById("home-events");
+
+    if (container) {
+
+        container.textContent =
+            "Unable to load tournaments.";
+
+    }
+
+    if (homeEvents) {
+
+        homeEvents.textContent =
+            "Unable to load tournaments.";
+
+    }
+});
