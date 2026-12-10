@@ -343,3 +343,77 @@ nav a.active {
     color: var(--green);
     font-weight: bold;
 }
+/* Professional Navigation */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid var(--border);
+    padding: 15px 40px;
+}
+
+#menu-toggle {
+    display: none;
+    background: transparent;
+    color: var(--white);
+    border: none;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+/* Mobile Navigation */
+
+@media (max-width: 768px) {
+
+    header {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 12px 20px;
+    }
+
+    header h1 {
+        font-size: 26px;
+    }
+
+    #menu-toggle {
+        display: block;
+    }
+
+    #nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--card);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 5px;
+        padding: 15px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    #nav-menu.open {
+        display: flex;
+    }
+
+    #nav-menu a {
+        padding: 12px 15px;
+        border-radius: 8px;
+    }
+
+    #nav-menu a.active {
+        background: rgba(199, 246, 91, 0.08);
+    }
+}
+@media (max-width: 768px) {
+
+    #podium > h2 {
+        order: -2;
+    }
+
+    #podium .player-card:nth-of-type(2) {
+        order: -1;
+    }
+}
