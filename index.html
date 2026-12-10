@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BUTTR | Home</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=4">
 </head>
 
 <body>
@@ -16,8 +16,10 @@
     <header>
         <h1><a href="index.html">BUTTR</a></h1>
 
-        <button id="menu-toggle" aria-label="Toggle menu"
-            aria-expanded="false">
+        <button id="menu-toggle"
+                aria-label="Toggle menu"
+                aria-controls="nav-menu"
+                aria-expanded="false">
             &#9776;
         </button>
 
@@ -28,19 +30,18 @@
         </nav>
     </header>
 
+
     <main>
 
         <!-- Hero Section -->
 
         <section id="hero">
-
             <h1>Every Point Counts</h1>
 
             <p>Compete. Improve. Climb the rankings.</p>
 
             <a href="rankings.html">View Rankings</a>
             <a href="events.html">View Events</a>
-
         </section>
 
 
@@ -92,16 +93,14 @@
         </section>
 
 
-        <!-- Upcoming Tournament -->
+        <!-- Next Tournament -->
 
         <section>
-
             <h2>Upcoming Tournament</h2>
 
             <div id="home-events">
                 <p>Loading tournaments...</p>
             </div>
-
         </section>
 
     </main>
@@ -117,7 +116,7 @@
     <!-- JavaScript -->
 
     <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
-    <script src="script.js"></script>
+    <script src="script.js?v=4"></script>
 
 </body>
 
