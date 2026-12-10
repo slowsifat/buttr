@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BUTTR | Rankings</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=4">
 </head>
 
 <body>
@@ -16,17 +16,20 @@
     <header>
         <h1><a href="index.html">BUTTR</a></h1>
 
-        <button id="menu-toggle" aria-label="Toggle menu"
-            aria-expanded="false">
+        <button id="menu-toggle"
+                aria-label="Toggle menu"
+                aria-controls="nav-menu"
+                aria-expanded="false">
             &#9776;
         </button>
 
         <nav id="nav-menu">
             <a href="index.html">Home</a>
             <a href="rankings.html" class="active">Rankings</a>
-            <a href="events.html" >Events</a>
+            <a href="events.html">Events</a>
         </nav>
     </header>
+
 
     <main>
 
@@ -45,19 +48,19 @@
 
             <h2>Top Ranked Players</h2>
 
-            <div class="player-card">
+            <div class="player-card rank-2" hidden>
                 <h3>Rank 2</h3>
                 <h2>--</h2>
                 <p>-- Rating Points</p>
             </div>
 
-            <div class="player-card">
+            <div class="player-card rank-1" hidden>
                 <h3>Rank 1</h3>
                 <h2>--</h2>
                 <p>-- Rating Points</p>
             </div>
 
-            <div class="player-card">
+            <div class="player-card rank-3" hidden>
                 <h3>Rank 3</h3>
                 <h2>--</h2>
                 <p>-- Rating Points</p>
@@ -83,6 +86,7 @@
                 <option value="female">Female</option>
             </select>
 
+
             <label for="category">Category:</label>
 
             <select id="category">
@@ -91,6 +95,7 @@
                 <option value="B">Category B</option>
                 <option value="C">Category C</option>
             </select>
+
 
             <label for="sort">Sort By:</label>
 
@@ -110,29 +115,33 @@
 
             <h2>Leaderboard</h2>
 
-            <table>
+            <div class="table-container">
 
-                <thead>
-                    <tr>
-                        <th>Rank</th>
-                        <th>Player</th>
-                        <th>Gender</th>
-                        <th>Category</th>
-                        <th>Played</th>
-                        <th>Wins</th>
-                        <th>Losses</th>
-                        <th>Win Rate</th>
-                        <th>Rating</th>
-                    </tr>
-                </thead>
+                <table>
 
-                <tbody>
-                    <tr>
-                        <td colspan="9">Loading players...</td>
-                    </tr>
-                </tbody>
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Player</th>
+                            <th>Gender</th>
+                            <th>Category</th>
+                            <th>Played</th>
+                            <th>Wins</th>
+                            <th>Losses</th>
+                            <th>Win Rate</th>
+                            <th>Rating</th>
+                        </tr>
+                    </thead>
 
-            </table>
+                    <tbody>
+                        <tr>
+                            <td colspan="9">Loading players...</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
 
         </section>
 
@@ -164,7 +173,7 @@
     <!-- JavaScript -->
 
     <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
-    <script src="script.js"></script>
+    <script src="script.js?v=4"></script>
 
 </body>
 
