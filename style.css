@@ -24,12 +24,17 @@ body {
     color: var(--white);
     font-family: Arial, sans-serif;
     line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 main {
+    width: 100%;
     max-width: 1200px;
     margin: auto;
     padding: 30px;
+    flex: 1;
 }
 
 section {
@@ -58,11 +63,17 @@ a {
 
 header {
     background: var(--card);
-    padding: 20px 40px;
+    padding: 15px 40px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 20px;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    border-bottom: 1px solid var(--border);
 }
 
 header h1 a {
@@ -70,19 +81,35 @@ header h1 a {
     text-decoration: none;
 }
 
-nav {
+#nav-menu {
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
     gap: 25px;
 }
 
-nav a {
+#nav-menu a {
     color: var(--white);
 }
 
-nav a:hover {
+#nav-menu a:hover,
+#nav-menu a.active {
     color: var(--green);
+}
+
+#nav-menu a.active {
+    font-weight: bold;
+}
+
+#menu-toggle {
+    display: none;
+    background: transparent;
+    color: var(--white);
+    border: none;
+    font-size: 26px;
+    padding: 5px 10px;
+    cursor: pointer;
+    min-width: 44px;
+    min-height: 44px;
 }
 
 
@@ -157,6 +184,7 @@ nav a:hover {
     border: 1px solid var(--border);
     border-radius: 12px;
     padding: 25px;
+    overflow-wrap: anywhere;
 }
 
 .stat-card,
@@ -179,17 +207,33 @@ nav a:hover {
     padding: 30px;
 }
 
-.player-card:nth-of-type(1) {
+
+/* Podium */
+
+#podium > h2 {
+    order: 0;
+}
+
+.rank-2 {
     border-color: silver;
+    order: 1;
+    grid-column: 1;
 }
 
-.player-card:nth-of-type(2) {
+.rank-1 {
     border-color: gold;
+    order: 2;
+    grid-column: 2;
 }
 
-.player-card:nth-of-type(3) {
+.rank-3 {
     border-color: #cd7f32;
+    order: 3;
+    grid-column: 3;
 }
+
+
+/* Filters */
 
 #filters {
     display: flex;
@@ -210,8 +254,8 @@ nav a:hover {
 
 /* 9. Tables */
 
-#leaderboard,
-#home-leaderboard {
+#home-leaderboard,
+.table-container {
     overflow-x: auto;
 }
 
@@ -290,86 +334,13 @@ footer {
 
 @media (max-width: 768px) {
 
-    header {
-        flex-direction: column;
-        padding: 20px;
-        gap: 15px;
-    }
-
-    nav {
-        justify-content: center;
-        gap: 15px;
-    }
-
-    main {
-        padding: 15px;
-    }
-
-    #hero {
-        padding: 40px 15px;
-    }
-
-    #hero h1 {
-        font-size: 35px;
-    }
-
-    #stats,
-    #podium,
-    #upcoming-events {
-        grid-template-columns: 1fr;
-    }
-
-    #filters {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    #player-search {
-        width: 100%;
-        min-width: 0;
-    }
-
-    #ranking-header,
-    #event-header {
-        padding: 20px 10px;
-    }
-
-    th, td {
-        padding: 10px;
-        white-space: nowrap;
-    }
-}
-nav a.active {
-    color: var(--green);
-    font-weight: bold;
-}
-/* Professional Navigation */
-
-header {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    border-bottom: 1px solid var(--border);
-    padding: 15px 40px;
-}
-
-#menu-toggle {
-    display: none;
-    background: transparent;
-    color: var(--white);
-    border: none;
-    font-size: 26px;
-    cursor: pointer;
-}
-
-/* Mobile Navigation */
-
-@media (max-width: 768px) {
+    /* Navigation */
 
     header {
         flex-direction: row;
         justify-content: space-between;
         padding: 12px 20px;
+        gap: 15px;
     }
 
     header h1 {
@@ -406,14 +377,88 @@ header {
     #nav-menu a.active {
         background: rgba(199, 246, 91, 0.08);
     }
-}
-@media (max-width: 768px) {
+
+
+    /* General Layout */
+
+    main {
+        padding: 15px;
+    }
+
+
+    /* Homepage */
+
+    #hero {
+        padding: 40px 15px;
+    }
+
+    #hero h1 {
+        font-size: 35px;
+    }
+
+
+    /* Grid Layout */
+
+    #stats,
+    #podium,
+    #upcoming-events {
+        grid-template-columns: 1fr;
+    }
+
+
+    /* Mobile Podium Order */
 
     #podium > h2 {
-        order: -2;
+        order: 0;
     }
 
-    #podium .player-card:nth-of-type(2) {
-        order: -1;
+    .rank-1 {
+        order: 1;
+        grid-column: 1;
     }
+
+    .rank-2 {
+        order: 2;
+        grid-column: 1;
+    }
+
+    .rank-3 {
+        order: 3;
+        grid-column: 1;
+    }
+
+
+    /* Filters */
+
+    #filters {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    #player-search {
+        width: 100%;
+        min-width: 0;
+    }
+
+    #filters select {
+        width: 100%;
+    }
+
+
+    /* Page Headings */
+
+    #ranking-header,
+    #event-header {
+        padding: 20px 10px;
+    }
+
+
+    /* Tables */
+
+    th, td {
+        padding: 10px;
+        white-space: nowrap;
+    }
+
 }
