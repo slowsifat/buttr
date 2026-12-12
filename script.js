@@ -49,13 +49,20 @@ function winRate(wins, played) {
 
 // 4. Load Players
 
+
+// 4. Load Players
+
 async function loadPlayers() {
 
     const data = await loadCSV(playersURL);
 
     players = data.map(row => ({
 
-        name: String(row.name || "").trim(),
+        id: String(row["player id"] || "").trim(),
+
+        name: String(
+            row["player name"] || row.name || ""
+        ).trim(),
 
         gender: String(row.gender || "")
             .trim().toLowerCase(),
@@ -92,6 +99,7 @@ async function loadPlayers() {
     updateHome();
 
 }
+
 
 
 // 5. Calculate Rankings
